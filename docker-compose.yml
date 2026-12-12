@@ -1,0 +1,19 @@
+services:
+  starlight-stacker:
+    build: .
+    image: starlight-stacker:latest
+    container_name: starlight-stacker
+    ports:
+      - "${STARLIGHT_PORT:-8080}:8080"
+    environment:
+      # 落盘总预算（含临时文件）。默认 16 MiB，按需求固定。
+      STARLIGHT_DISK_LIMIT: "${STARLIGHT_DISK_LIMIT:-16777216}"
+      # 减少写入分块之间的停顿；如需在演示中观察“写到一半”，可调大
+      STARLIGHT_WRITE_PACE_MS: "${STARLIGHT_WRITE_PACE_MS:-1}"
+    volumes:
+      - stack-data:/data
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+volumes:
+  stack-data:

@@ -1,0 +1,13 @@
+{
+  "name": "starlight-stacker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "星轨叠图工具：按拍摄顺序叠加 1024x1024 8 位灰度 PNG，支持逐点来源查询、剔除照片、暂停写入与崩溃恢复",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/run.js"
+  }
+}

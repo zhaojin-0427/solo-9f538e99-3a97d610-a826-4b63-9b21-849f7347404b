@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星轨叠图 · 飞机线剔除</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>星轨叠图</h1>
+    <p class="hint">按拍摄顺序上传 1024×1024 8 位灰度 PNG，叠加结果取每个像素的最亮值；点选画面可查来源照片。</p>
+  </div>
+  <div class="status">
+    <span id="conn" class="pill">连接中…</span>
+    <span id="rev" class="pill">版本 –</span>
+  </div>
+</header>
+
+<main>
+  <section class="canvas-panel">
+    <div class="canvas-wrap">
+      <img id="stack" alt="叠加结果" draggable="false">
+      <canvas id="coverage" width="1024" height="1024"></canvas>
+      <canvas id="overlay" width="1024" height="1024"></canvas>
+      <div id="drop" class="drop">松开以添加照片</div>
+    </div>
+    <div class="canvas-bar">
+      <label class="file-btn">
+        选择照片
+        <input id="file" type="file" accept="image/png" multiple>
+      </label>
+      <button id="pause" class="btn">暂停写盘</button>
+      <a id="download" class="btn secondary" href="/api/render.png" download="starlight-stack.png">下载修正版 PNG</a>
+      <span id="progress" class="progress"></span>
+    </div>
+    <p id="covlabel" class="hint small"></p>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>拍摄列表 <span id="count" class="count"></span></h2>
+      <p class="hint small">同亮取最早一张；点“剔除”去掉飞机亮线所在照片，最多剔除 2 张，至少保留 1 张。剔除会立即更新全图亮度、来源与下载内容。</p>
+      <ol id="frames" class="frames"></ol>
+    </div>
+    <div class="card">
+      <h2>剔除记录</h2>
+      <div id="excl" class="excl empty">尚未剔除任何照片</div>
+      <p class="hint small">剔除最多 2 张、至少保留 1 张；确认后全图亮度与来源立即按剩余照片重算。</p>
+    </div>
+    <div class="card">
+      <h2>当前像素</h2>
+      <div id="probe" class="probe empty">尚未选择像素</div>
+    </div>
+    <div class="card">
+      <h2>运行状态</h2>
+      <dl id="stats" class="stats"></dl>
+      <div class="bar"><i id="diskbar"></i></div>
+    </div>
+  </aside>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
